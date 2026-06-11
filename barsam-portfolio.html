@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Barsam Mohammadi — International Business</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ink: #0f0f0f;
+    --ink-soft: #555;
+    --ink-muted: #999;
+    --bg: #fafaf8;
+    --bg-card: #fff;
+    --border: rgba(0,0,0,0.09);
+    --accent: #1a3a5c;
+    --accent-light: #e8f0f8;
+    --gold: #b8963e;
+    --gold-light: #f9f3e8;
+    --green: #1d6b4a;
+    --green-light: #e6f4ee;
+    --radius: 12px;
+    --radius-sm: 6px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* NAV */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(250,250,248,0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 0.5px solid var(--border);
+    padding: 0 6%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: -0.3px;
+  }
+  .nav-links { display: flex; gap: 28px; list-style: none; }
+  .nav-links a {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ink-soft);
+    text-decoration: none;
+    letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    padding: 80px 6% 60px;
+    display: grid;
+    grid-template-columns: 1fr 380px;
+    gap: 60px;
+    align-items: center;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+  .hero-eyebrow {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 5vw, 56px);
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--ink);
+    letter-spacing: -1px;
+    margin-bottom: 20px;
+  }
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-desc {
+    font-size: 16px;
+    color: var(--ink-soft);
+    max-width: 480px;
+    line-height: 1.8;
+    margin-bottom: 32px;
+  }
+  .hero-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 36px; }
+  .tag {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 5px 12px;
+    border-radius: 100px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border: 0.5px solid rgba(26,58,92,0.15);
+  }
+  .hero-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 11px 22px;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.18s;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+  .btn-primary:hover { background: #0f2540; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--accent);
+    border: 0.5px solid rgba(26,58,92,0.35);
+  }
+  .btn-secondary:hover { background: var(--accent-light); }
+
+  .hero-photo-wrap {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+  }
+  .photo-frame {
+    position: relative;
+    width: 300px;
+    height: 370px;
+  }
+  .photo-bg {
+    position: absolute;
+    inset: 0;
+    background: var(--accent-light);
+    border-radius: 160px 160px 12px 12px;
+    border: 0.5px solid rgba(26,58,92,0.12);
+  }
+  .photo-placeholder {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+  .initials-circle {
+    width: 110px;
+    height: 110px;
+    border-radius: 50%;
+    background: var(--accent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .photo-name {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 0.06em;
+  }
+  .photo-badge {
+    position: absolute;
+    bottom: -16px;
+    right: -16px;
+    background: var(--gold-light);
+    border: 0.5px solid rgba(184,150,62,0.25);
+    border-radius: var(--radius-sm);
+    padding: 10px 14px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    text-align: center;
+    line-height: 1.3;
+  }
+  .photo-badge span { display: block; font-size: 10px; font-weight: 400; color: #a07838; }
+
+  /* DIVIDER */
+  .section-divider {
+    border: none;
+    border-top: 0.5px solid var(--border);
+    margin: 0 6%;
+  }
+
+  /* SECTIONS */
+  section { padding: 72px 6%; max-width: 1100px; margin: 0 auto; }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 10px;
+  }
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 30px;
+    font-weight: 700;
+    color: var(--ink);
+    margin-bottom: 40px;
+    letter-spacing: -0.5px;
+  }
+
+  /* STATS BAR */
+  .stats-bar {
+    background: var(--accent);
+    padding: 32px 6%;
+    max-width: 100%;
+  }
+  .stats-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 24px;
+  }
+  .stat {
+    text-align: center;
+    color: #fff;
+    padding: 12px;
+    border-right: 0.5px solid rgba(255,255,255,0.15);
+  }
+  .stat:last-child { border-right: none; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label { font-size: 12px; opacity: 0.7; letter-spacing: 0.04em; }
+
+  /* ABOUT */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .about-text p { color: var(--ink-soft); margin-bottom: 18px; line-height: 1.85; }
+  .lang-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
+  .lang-chip {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+    border: 0.5px solid var(--border);
+    background: var(--bg-card);
+    color: var(--ink-soft);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .lang-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  .lang-dot.gold { background: var(--gold); }
+  .lang-dot.green { background: var(--green); }
+  .lang-dot.muted { background: var(--ink-muted); }
+
+  .ielts-card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+  }
+  .ielts-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 20px;
+  }
+  .ielts-title { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .ielts-sub { font-size: 12px; color: var(--ink-muted); margin-top: 2px; }
+  .ielts-band {
+    text-align: right;
+  }
+  .ielts-band-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px;
+    font-weight: 700;
+    color: var(--accent);
+    line-height: 1;
+  }
+  .ielts-band-label { font-size: 11px; color: var(--ink-muted); }
+  .score-bars { display: flex; flex-direction: column; gap: 10px; }
+  .score-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .score-name { font-size: 12px; color: var(--ink-soft); width: 68px; }
+  .score-bar-wrap { flex: 1; height: 6px; background: #f0efed; border-radius: 3px; overflow: hidden; }
+  .score-bar-fill {
+    height: 100%;
+    border-radius: 3px;
+    background: var(--accent);
+    transition: width 1s ease;
+  }
+  .score-val { font-size: 12px; font-weight: 600; color: var(--ink); width: 22px; text-align: right; }
+  .cefr-badge {
+    display: inline-block;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 100px;
+    margin-top: 16px;
+    border: 0.5px solid rgba(29,107,74,0.2);
+  }
+
+  /* EDUCATION */
+  .edu-timeline { position: relative; }
+  .edu-timeline::before {
+    content: '';
+    position: absolute;
+    left: 18px;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: var(--border);
+  }
+  .edu-item {
+    display: flex;
+    gap: 28px;
+    padding: 0 0 40px 0;
+    position: relative;
+  }
+  .edu-dot-wrap {
+    flex-shrink: 0;
+    width: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 4px;
+  }
+  .edu-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 1.5px var(--accent);
+    flex-shrink: 0;
+  }
+  .edu-content {
+    flex: 1;
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+  }
+  .edu-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .edu-school { font-size: 13px; font-weight: 600; color: var(--accent); }
+  .edu-degree { font-size: 16px; font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .edu-period {
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 10px;
+    background: var(--accent-light);
+    color: var(--accent);
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+  .edu-detail { font-size: 13px; color: var(--ink-soft); margin-top: 10px; }
+  .modules-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 8px;
+    margin-top: 14px;
+  }
+  .module-chip {
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    padding: 8px 10px;
+    font-size: 12px;
+  }
+  .module-name { color: var(--ink-soft); margin-bottom: 2px; }
+  .module-score { font-weight: 600; color: var(--accent); font-size: 13px; }
+  .gpa-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold-light);
+    border: 0.5px solid rgba(184,150,62,0.2);
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--gold);
+    margin-top: 10px;
+  }
+
+  /* EXPERIENCE */
+  .exp-grid { display: flex; flex-direction: column; gap: 20px; }
+  .exp-card {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+    display: flex;
+    gap: 20px;
+  }
+  .exp-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-sm);
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 20px;
+  }
+  .exp-body { flex: 1; }
+  .exp-role { font-size: 15px; font-weight: 600; color: var(--ink); }
+  .exp-company { font-size: 13px; color: var(--accent); margin-bottom: 8px; }
+  .exp-period { font-size: 11px; color: var(--ink-muted); float: right; }
+  .exp-points { list-style: none; margin-top: 10px; }
+  .exp-points li {
+    font-size: 13px;
+    color: var(--ink-soft);
+    padding: 3px 0;
+    padding-left: 16px;
+    position: relative;
+  }
+  .exp-points li::before {
+    content: '–';
+    position: absolute;
+    left: 0;
+    color: var(--ink-muted);
+  }
+
+  /* SKILLS */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px; }
+  .skill-group {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 22px 24px;
+  }
+  .skill-group-title {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--ink-muted);
+    margin-bottom: 14px;
+  }
+  .skill-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-pill {
+    font-size: 12px;
+    padding: 5px 11px;
+    border-radius: 100px;
+    background: var(--bg);
+    border: 0.5px solid var(--border);
+    color: var(--ink-soft);
+  }
+
+  /* CONTACT */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .contact-info { display: flex; flex-direction: column; gap: 14px; }
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .contact-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--accent);
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .contact-detail { font-size: 14px; color: var(--ink-soft); }
+  .contact-label { font-size: 11px; font-weight: 600; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+  .contact-form-note {
+    background: var(--bg-card);
+    border: 0.5px solid var(--border);
+    border-radius: var(--radius);
+    padding: 28px;
+  }
+  .contact-form-note h3 { font-size: 18px; font-family: 'Playfair Display', serif; margin-bottom: 10px; }
+  .contact-form-note p { font-size: 14px; color: var(--ink-soft); margin-bottom: 20px; }
+  .availability {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 12px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 100px;
+    border: 0.5px solid rgba(29,107,74,0.2);
+  }
+  .avail-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); animation: pulse 2s infinite; }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; } 50% { opacity: 0.4; }
+  }
+
+  /* FOOTER */
+  footer {
+    border-top: 0.5px solid var(--border);
+    padding: 28px 6%;
+    text-align: center;
+    font-size: 13px;
+    color: var(--ink-muted);
+    max-width: 100%;
+  }
+  footer span { color: var(--accent); }
+
+  /* RESPONSIVE */
+  @media (max-width: 800px) {
+    .hero { grid-template-columns: 1fr; padding: 48px 5% 40px; gap: 40px; }
+    .hero-photo-wrap { display: none; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .stat { border-right: none; border-bottom: 0.5px solid rgba(255,255,255,0.15); }
+    .stat:nth-child(3), .stat:last-child { border-bottom: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="#">Barsam M.</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div style="max-width:100%; overflow:hidden;">
+<div class="hero">
+  <div>
+    <p class="hero-eyebrow">International Business & Management · Berlin</p>
+    <h1>Barsam<br><em>Mohammadi</em></h1>
+    <p class="hero-desc">BSc student at BSBI Berlin with a background spanning business translation in Iran, customer service in Berlin, and outstanding academic results across two countries. Multilingual, globally minded, and built for international environments.</p>
+    <div class="hero-tags">
+      <span class="tag">Persian · Native</span>
+      <span class="tag">English · Fluent</span>
+      <span class="tag">Turkish · Fluent</span>
+      <span class="tag">German · A2–B1</span>
+    </div>
+    <div class="hero-cta">
+      <a href="mailto:Barsam84md@gmail.com" class="btn btn-primary">Get in touch</a>
+      <a href="#experience" class="btn btn-secondary">View experience</a>
+    </div>
+  </div>
+  <div class="hero-photo-wrap">
+    <div class="photo-frame">
+      <div class="photo-bg"></div>
+      <div class="photo-placeholder">
+        <div class="initials-circle">BM</div>
+        <span class="photo-name">Barsam Mohammadi</span>
+      </div>
+      <div class="photo-badge">GPA 19.21/20<span>High School</span></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- STATS BAR -->
+<div class="stats-bar">
+  <div class="stats-inner">
+    <div class="stat">
+      <div class="stat-num">4</div>
+      <div class="stat-label">Languages spoken</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">94</div>
+      <div class="stat-label">Top module score</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">6.0</div>
+      <div class="stat-label">IELTS band (B2)</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2028</div>
+      <div class="stat-label">Expected graduation</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <p class="section-label">Background</p>
+  <h2 class="section-title">Who I am</h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a first-year International Business and Management student at the Berlin School of Business and Innovation, accredited by the University for the Creative Arts (UK). Originally from Tehran, I moved to Berlin in 2024 to pursue an international academic career.</p>
+      <p>Before university, I gained hands-on professional experience as a Business Translator and International Communication Assistant at Bakhtar Padid Foolad in Iran, managing cross-cultural communications between management, global suppliers, and factory teams. That role shaped my appreciation for precision in language and international relationship management.</p>
+      <p>In Berlin, I've balanced studies with customer service roles at Fendricks, The Drop Coffee Shop, and Fit & Green — developing adaptability and strong cross-cultural communication skills in the process.</p>
+      <div>
+        <p style="font-size:13px; font-weight:600; color:var(--ink-muted); text-transform:uppercase; letter-spacing:0.1em; margin-bottom:10px; margin-top:24px;">Languages</p>
+        <div class="lang-chips">
+          <span class="lang-chip"><span class="lang-dot"></span>Persian – Native</span>
+          <span class="lang-chip"><span class="lang-dot"></span>English – Fluent</span>
+          <span class="lang-chip"><span class="lang-dot gold"></span>Turkish – Fluent</span>
+          <span class="lang-chip"><span class="lang-dot muted"></span>German – A2–B1</span>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="ielts-card">
+        <div class="ielts-header">
+          <div>
+            <div class="ielts-title">IELTS Academic</div>
+            <div class="ielts-sub">British Council · Nov 2023</div>
+          </div>
+          <div class="ielts-band">
+            <div class="ielts-band-num">6.0</div>
+            <div class="ielts-band-label">Overall Band</div>
+          </div>
+        </div>
+        <div class="score-bars">
+          <div class="score-row">
+            <span class="score-name">Listening</span>
+            <div class="score-bar-wrap"><div class="score-bar-fill" style="width:72%"></div></div>
+            <span class="score-val">6.5</span>
+          </div>
+          <div class="score-row">
+            <span class="score-name">Reading</span>
+            <div class="score-bar-wrap"><div class="score-bar-fill" style="width:67%"></div></div>
+            <span class="score-val">6.0</span>
+          </div>
+          <div class="score-row">
+            <span class="score-name">Writing</span>
+            <div class="score-bar-wrap"><div class="score-bar-fill" style="width:61%"></div></div>
+            <span class="score-val">5.5</span>
+          </div>
+          <div class="score-row">
+            <span class="score-name">Speaking</span>
+            <div class="score-bar-wrap"><div class="score-bar-fill" style="width:61%"></div></div>
+            <span class="score-val">5.5</span>
+          </div>
+        </div>
+        <span class="cefr-badge">CEFR Level B2</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EDUCATION -->
+<section id="education">
+  <p class="section-label">Academic record</p>
+  <h2 class="section-title">Education</h2>
+  <div class="edu-timeline">
+
+    <div class="edu-item">
+      <div class="edu-dot-wrap"><div class="edu-dot"></div></div>
+      <div class="edu-content">
+        <div class="edu-meta">
+          <div>
+            <div class="edu-degree">BSc (Hons) International Business and Management</div>
+            <div class="edu-school">Berlin School of Business and Innovation (BSBI) — Berlin, Germany</div>
+          </div>
+          <span class="edu-period">Feb 2024 – Feb 2028</span>
+        </div>
+        <div class="edu-detail">Accredited by the University for the Creative Arts (UCA), UK. Completed Foundation Year and Year 1 with strong results across core business modules.</div>
+        <div class="modules-grid">
+          <div class="module-chip">
+            <div class="module-name">Academic English</div>
+            <div class="module-score">94.0</div>
+          </div>
+          <div class="module-chip">
+            <div class="module-name">Creative Business</div>
+            <div class="module-score">76.9</div>
+          </div>
+          <div class="module-chip">
+            <div class="module-name">Strategic Management</div>
+            <div class="module-score">71.6</div>
+          </div>
+          <div class="module-chip">
+            <div class="module-name">International Business Admin</div>
+            <div class="module-score">68.8</div>
+          </div>
+          <div class="module-chip">
+            <div class="module-name">Marketing & Branding</div>
+            <div class="module-score">68.8</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="edu-item">
+      <div class="edu-dot-wrap"><div class="edu-dot" style="background:var(--gold); box-shadow:0 0 0 1.5px var(--gold)"></div></div>
+      <div class="edu-content">
+        <div class="edu-meta">
+          <div>
+            <div class="edu-degree">High School Diploma — Experimental Sciences</div>
+            <div class="edu-school">Dr. Shariati High School — Tehran, Iran</div>
+          </div>
+          <span class="edu-period">Graduated Aug 2023</span>
+        </div>
+        <div class="edu-detail">Perfect scores (20/20) in Mathematics, Physics, Chemistry, Biology, Persian, English, Entrepreneurship, and Social Sciences.</div>
+        <div class="gpa-badge">⭐ Cumulative GPA 19.21 / 20</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <p class="section-label">Work history</p>
+  <h2 class="section-title">Professional experience</h2>
+  <div class="exp-grid">
+
+    <div class="exp-card">
+      <div class="exp-icon">🌐</div>
+      <div class="exp-body">
+        <span class="exp-period">2023 – 2024</span>
+        <div class="exp-role">Business Translator & International Communication Assistant</div>
+        <div class="exp-company">Bakhtar Padid Foolad — Iran</div>
+        <ul class="exp-points">
+          <li>Managed bilingual communications and translations between management, factories, and global clients</li>
+          <li>Handled RFPs, pricing quotes, purchasing coordination, and international relationship management</li>
+          <li>Ensured precise cross-cultural communication across procurement and supply chain processes</li>
+          <li>Supported supplier and client communications throughout the purchasing cycle</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-icon">☕</div>
+      <div class="exp-body">
+        <span class="exp-period">Mar 2025 – May 2025</span>
+        <div class="exp-role">Customer Service — The Drop Coffee Shop</div>
+        <div class="exp-company">Berlin, Germany</div>
+        <ul class="exp-points">
+          <li>Delivered customer service in an international café environment</li>
+          <li>Supported daily café operations while managing bilingual customer interactions</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-icon">🥗</div>
+      <div class="exp-body">
+        <span class="exp-period">Jul 2024 – Oct 2024</span>
+        <div class="exp-role">Customer Service — Fit & Green by Adriana</div>
+        <div class="exp-company">Olivierplatz, Berlin</div>
+        <ul class="exp-points">
+          <li>Managed customer service, order-taking, and POS operations</li>
+          <li>Developed time-management skills balancing part-time work with university studies</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-card">
+      <div class="exp-icon">🍽️</div>
+      <div class="exp-body">
+        <span class="exp-period">2024 – 2026</span>
+        <div class="exp-role">Customer Service Representative — Fendricks</div>
+        <div class="exp-company">Berlin, Germany</div>
+        <ul class="exp-points">
+          <li>Built cross-cultural communication skills in a fast-paced service environment</li>
+          <li>Handled customer orders and POS while maintaining high service standards</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- SKILLS -->
+<section id="skills">
+  <p class="section-label">Competencies</p>
+  <h2 class="section-title">Skills & tools</h2>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-title">Business & Research</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Strategic Management</span>
+        <span class="skill-pill">Finance</span>
+        <span class="skill-pill">Microeconomics</span>
+        <span class="skill-pill">Academic Research</span>
+        <span class="skill-pill">Data Analysis</span>
+        <span class="skill-pill">International Business</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Digital Tools</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Microsoft Word</span>
+        <span class="skill-pill">Microsoft Excel</span>
+        <span class="skill-pill">Microsoft PowerPoint</span>
+        <span class="skill-pill">Office Administration</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Communication</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Business Translation</span>
+        <span class="skill-pill">Cross-cultural Communication</span>
+        <span class="skill-pill">International Relations</span>
+        <span class="skill-pill">Procurement Communication</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-title">Interpersonal</div>
+      <div class="skill-pills">
+        <span class="skill-pill">Project Planning</span>
+        <span class="skill-pill">Intercultural Awareness</span>
+        <span class="skill-pill">Reliability</span>
+        <span class="skill-pill">Rapid Learning</span>
+        <span class="skill-pill">Customer Orientation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- CONTACT -->
+<section id="contact">
+  <p class="section-label">Get in touch</p>
+  <h2 class="section-title">Contact</h2>
+  <div class="contact-grid">
+    <div class="contact-info">
+      <div class="contact-item">
+        <div class="contact-icon">📱</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <div class="contact-detail">+49 157 7333 0151</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">✉️</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-detail"><a href="mailto:Barsam84md@gmail.com" style="color:var(--accent); text-decoration:none;">Barsam84md@gmail.com</a></div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-detail">Breite Straße 42, 14199 Berlin, Germany</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">🎓</div>
+        <div>
+          <div class="contact-label">University</div>
+          <div class="contact-detail">BSBI Berlin · BSc International Business</div>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-note">
+      <h3>Open to opportunities</h3>
+      <p>Looking for Werkstudent positions, internships, or collaborative opportunities in international business, translation, or management environments in Berlin.</p>
+      <div class="availability">
+        <span class="avail-dot"></span>
+        Available for work student roles
+      </div>
+      <div style="margin-top:20px;">
+        <a href="mailto:Barsam84md@gmail.com" class="btn btn-primary" style="display:inline-flex;">Send an email</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 <span>Barsam Mohammadi</span> · Berlin, Germany · Barsam84md@gmail.com</p>
+</footer>
+
+</body>
+</html>
